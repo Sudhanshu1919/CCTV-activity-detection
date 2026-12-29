@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "cctv-activity-detection"
+version = "0.1.0"
+description = "Motion, zone-entry and loitering events from fixed-camera video"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26", "opencv-python-headless>=4.9"]
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+[project.scripts]
+cctv-activity = "cctv_activity.cli:main"
+[tool.setuptools.packages.find]
+where = ["src"]
+[tool.pytest.ini_options]
+testpaths = ["tests"]
